@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Princy Srivastav, EIT — Mechanical Engineering Portfolio</title>
+<meta name="description" content="Mechanical Engineering Portfolio of Princy Srivastav, EIT — CAD/DFM, FEA, Thermal & Fluids Fundamentals, Test Validation & Engineering Automation." />
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-alt: #eef2f7;
+    --text: #1f2937;
+    --text-strong: #0f172a;
+    --muted: #5b6777;
+    --navy: #1b365d;
+    --accent: #2f5496;
+    --accent-soft: #e7eef8;
+    --teal: #0f766e;
+    --teal-soft: #e6f5f3;
+    --border: #d8e0eb;
+    --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #172235;
+    --surface-alt: #1f2d45;
+    --text: #dbe4f0;
+    --text-strong: #f8fafc;
+    --muted: #98a8bf;
+    --navy: #93c5fd;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --teal: #5eead4;
+    --teal-soft: rgba(94, 234, 212, 0.12);
+    --border: #2a3b56;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Navigation */
+  header.nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="dark"] header.nav { background: rgba(15, 23, 42, 0.88); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px; gap: 16px;
+  }
+  .brand { font-weight: 700; color: var(--navy); font-size: 16px; letter-spacing: -0.01em; }
+  .brand span { font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 6px; }
+  .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: var(--text); font-size: 13.5px; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 64px 0 42px; }
+  .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(32px, 4.2vw, 44px); line-height: 1.12;
+    color: var(--text-strong); letter-spacing: -0.025em; margin-bottom: 10px;
+  }
+  .hero-sub { font-size: 16.5px; color: var(--navy); font-weight: 600; margin-bottom: 12px; }
+  .hero-lead { font-size: 15.5px; color: var(--muted); max-width: 600px; margin-bottom: 22px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+    border: 1px solid transparent; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-primary { background: #1b365d; color: #ffffff; box-shadow: var(--shadow-sm); }
+  [data-theme="dark"] .btn-primary { background: #2563eb; }
+  .btn-outline { background: var(--surface); color: var(--text-strong); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--accent); }
+
+  .stat-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .stat {
+    background: var(--surface-alt); border-radius: 10px; padding: 14px;
+    border: 1px solid transparent;
+  }
+  .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+  .stat .v { font-size: 15px; font-weight: 700; color: var(--text-strong); margin-top: 3px; line-height: 1.3; }
+  .stat .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Sections */
+  section { padding: 42px 0; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  h2 { font-size: 24px; color: var(--text-strong); letter-spacing: -0.015em; }
+  .sec-desc { font-size: 13.5px; color: var(--muted); max-width: 620px; }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fbtn {
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .fbtn.active { background: #1b365d; color: #ffffff; border-color: #1b365d; }
+  [data-theme="dark"] .fbtn.active { background: #2563eb; border-color: #2563eb; }
+
+  /* Project Cards */
+  .projects-list { display: flex; flex-direction: column; gap: 22px; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm);
+  }
+  .project-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .project-card h3 { font-size: 19px; color: var(--text-strong); line-height: 1.25; }
+  .project-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+  .tag {
+    font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--navy);
+  }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); }
+  .project-bullets { margin: 8px 0 14px 18px; font-size: 14px; }
+  .project-bullets li { margin-bottom: 6px; }
+  .note-team {
+    display: inline-block; font-size: 11.5px; color: var(--muted);
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 8px; font-weight: 600;
+  }
+
+  /* Gallery */
+  .gallery {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; margin-top: 14px;
+  }
+  .thumb {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; cursor: zoom-in;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .thumb:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .thumb img {
+    display: block; width: 100%; height: 175px; object-fit: cover; background: #fff;
+  }
+  .thumb.contain img { object-fit: contain; padding: 4px; }
+  .thumb figcaption {
+    font-size: 11.5px; color: var(--muted); padding: 8px 10px;
+    border-top: 1px solid var(--border); line-height: 1.35;
+  }
+
+  /* Inline Diagrams */
+  .diagram-box {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px; margin-top: 12px;
+  }
+  .diagram-box svg { width: 100%; height: auto; display: block; }
+  .diagram-cap { font-size: 11.5px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  /* Two-column grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+  }
+  .card h3 { font-size: 16px; color: var(--text-strong); margin-bottom: 8px; }
+  .card p, .card li { font-size: 13.5px; }
+  .card ul { margin: 6px 0 0 18px; }
+  .card li { margin-bottom: 5px; }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 14px; }
+  .tl-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow-sm);
+  }
+  .tl-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .tl-head h3 { font-size: 16px; color: var(--text-strong); }
+  .tl-date { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .tl-org { font-size: 13px; color: var(--accent); font-weight: 600; margin: 2px 0 8px; }
+  .tl-item ul { margin-left: 18px; font-size: 13.5px; }
+  .tl-item li { margin-bottom: 4px; }
+
+  /* Footer */
+  footer {
+    margin-top: 28px; padding: 36px 0 48px;
+    border-top: 1px solid var(--border); background: var(--surface);
+  }
+  .foot-grid { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .foot-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(15, 23, 42, 0.86); display: none;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    max-width: 1060px; width: 100%; background: var(--surface);
+    border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .lb-inner img { display: block; width: 100%; max-height: 76vh; object-fit: contain; background: #fff; }
+  .lb-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px;
+  }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 100;
+    background: #1b365d; color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+    opacity: 0; transform: translateY(8px); transition: all 0.2s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 820px) {
+    .hero-grid, .grid-2 { grid-template-columns: 1fr; }
+    .nav-links a.hide-sm { display: none; }
+    .stat-panel { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">Princy Srivastav<span>EIT · Mechanical Engineering</span></div>
+    <nav class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#credentials" class="hide-sm">Licensure</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Calgary, AB · Open to Relocation (Canada &amp; USMCA TN)</div>
+        <h1>Princy Srivastav, EIT</h1>
+        <p class="hero-sub">Mechanical Engineering · Design, Analysis, Validation &amp; Automation</p>
+        <p class="hero-lead">
+          Early-career mechanical engineer with a BSc from the University of Calgary and passed NCEES FE and Mechanical PE
+          (Machine Design &amp; Materials) exams. I enjoy connecting SolidWorks CAD/FEA, PE-verified thermal and mechanical
+          fundamentals, Python/MATLAB modelling, and disciplined physical testing to solve practical hardware problems.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="assets/docs/Princy_Srivastav_Engineering_Portfolio_v2_Dec2026.pdf" target="_blank" rel="noopener noreferrer">Download 8-Slide Portfolio PDF</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/princy-srivastav-407331198" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button class="btn btn-outline" onclick="copyEmail()">Copy Email</button>
+        </div>
+      </div>
+
+      <div class="stat-panel">
+        <div class="stat">
+          <div class="k">Licensure Track</div>
+          <div class="v">APEGA EIT</div>
+          <div class="s">PEO / EGBC / APEGNB eligible</div>
+        </div>
+        <div class="stat">
+          <div class="k">Exams Passed</div>
+          <div class="v">NCEES FE &amp; PE</div>
+          <div class="s">Machine Design &amp; Materials</div>
+        </div>
+        <div class="stat">
+          <div class="k">Core Tools</div>
+          <div class="v">SolidWorks &amp; Python</div>
+          <div class="s">CAD, FEA, MATLAB/Simulink, C#</div>
+        </div>
+        <div class="stat">
+          <div class="k">Work Eligibility</div>
+          <div class="v">Canadian Citizen</div>
+          <div class="s">CGP &amp; USMCA TN eligible</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <div>
+        <h2>Selected Engineering Projects</h2>
+        <p class="sec-desc">Verified hardware design, FEA stress optimization, DFM trade-offs, and test/automation work. Click any figure to zoom in.</p>
+      </div>
+      <div class="filters" id="proj-filters">
+        <button class="fbtn active" data-pf="all" onclick="filterProjects('all')">All (5)</button>
+        <button class="fbtn" data-pf="cad" onclick="filterProjects('cad')">Design &amp; CAD</button>
+        <button class="fbtn" data-pf="fea" onclick="filterProjects('fea')">FEA &amp; Thermal</button>
+        <button class="fbtn" data-pf="test" onclick="filterProjects('test')">Testing &amp; Automation</button>
+      </div>
+    </div>
+
+    <div class="projects-list" id="projects-list">
+
+      <!-- PROJECT 1: HEXAREACH -->
+      <article class="project-card" data-cats="cad fea test">
+        <div class="project-top">
+          <div>
+            <h3>HexaReach Robotics — UAV Arm &amp; Beltless Concentric-Shaft Wrist</h3>
+            <div class="project-meta">University of Calgary Mechanical Engineering Capstone · Sept 2023 – Apr 2024 · Lead Mechanical Designer &amp; Mechatronics</div>
+          </div>
+          <span class="note-team">6-Person Team · A+ Grade</span>
+        </div>
+        <div class="tags">
+          <span class="tag">SolidWorks CAD</span>
+          <span class="tag">Al 6061-T6 FEA</span>
+          <span class="tag">Mechanisms &amp; DFM</span>
+          <span class="tag teal">C# Phidgets Motor Control</span>
+          <span class="tag">Machining &amp; 3D Printing</span>
+        </div>
+        <ul class="project-bullets">
+          <li><strong>Architecture &amp; Packaging:</strong> Down-selected from 100+ weighted-matrix concepts to design a 0.6 m reach arm (&gt;1.5 kg payload) and an extended concentric-shaft wrist concept eliminating external wrist tendons and timing belts to reduce distal inertia and protect internal transmission elements.</li>
+          <li><strong>FEA Optimization &amp; Trade Studies:</strong> Evaluated 8 structural cross-sections under compression, tension, torsion, and bending, and ran Al 6061-T6 static stress FEA rib/profile iteration reducing peak von Mises stress from <strong>~300 MPa</strong> down to <strong>~69 MPa</strong>.</li>
+          <li><strong>Team Results &amp; Controls Support:</strong> Coordinated outsourced CAM fabrication, in-house lathe/mill machining, and 3D printing—contributing to team-level results of <strong>15% weight reduction (~250 g)</strong>, <strong>67% center-of-mass shift closer to the UAV</strong>, and <strong>52% precision gain</strong>. Stepped in to self-teach and write C# Phidgets motor control in two days to meet demo deadlines.</li>
+        </ul>
+        <div class="gallery">
+          <figure class="thumb contain" onclick="openLightbox('assets/images/hexareach_arm_cad.jpg', 'HexaReach Robotics — Full SolidWorks exploded CAD assembly showing shoulder, elbow, timing-belt drive, forearm, and concentric-shaft wrist.')">
+            <img src="assets/images/hexareach_arm_cad.jpg" alt="HexaReach full UAV robotic arm SolidWorks assembly" loading="lazy" />
+            <figcaption>Full SolidWorks assembly &amp; sub-assembly callouts</figcaption>
+          </figure>
+          <figure class="thumb contain" onclick="openLightbox('assets/images/hexareach_wrist_dist_1.jpg', 'Beltless concentric-shaft wrist CAD integrating worm gear and bevel reduction inside a compact distal housing.')">
+            <img src="assets/images/hexareach_wrist_dist_1.jpg" alt="Concentric-shaft wrist CAD mechanism" loading="lazy" />
+            <figcaption>Compact wrist &amp; worm-gear drive CAD</figcaption>
+          </figure>
+          <figure class="thumb contain" onclick="openLightbox('assets/images/hexareach_wrist_dist_2.jpg', 'Cross-sectional comparison shifting wrist actuation mass proximally toward the UAV center of mass.')">
+            <img src="assets/images/hexareach_wrist_dist_2.jpg" alt="Wrist weight distribution cross-section" loading="lazy" />
+            <figcaption>Proximal mass distribution cross-section</figcaption>
+          </figure>
+          <figure class="thumb contain" onclick="openLightbox('assets/images/hexareach_fea_1.jpg', 'Al 6061-T6 static stress FEA iteration: enlarged rib and extended profile lowered peak von Mises stress from ~300.5 MPa to ~69.1 MPa.')">
+            <img src="assets/images/hexareach_fea_1.jpg" alt="SolidWorks FEA von Mises stress rib optimization" loading="lazy" />
+            <figcaption>FEA stress reduction: ~300 MPa &rarr; ~69 MPa</figcaption>
+          </figure>
+          <figure class="thumb contain" onclick="openLightbox('assets/images/hexareach_fea_2.jpg', '8-section structural trade study comparing mass, safety factor, torsion, and bending deflection across candidate link profiles.')">
+            <img src="assets/images/hexareach_fea_2.jpg" alt="Cross-section FEA trade study matrix" loading="lazy" />
+            <figcaption>8-section compression, torsion &amp; bending study</figcaption>
+          </figure>
+          <figure class="thumb contain" onclick="openLightbox('assets/images/hexareach_cross_section.jpg', 'Static moment analysis and pulley geometry check used to size the T5 timing-belt drive and confirm elbow travel clearance.')">
+            <img src="assets/images/hexareach_cross_section.jpg" alt="Timing belt moment calculation and pulley geometry" loading="lazy" />
+            <figcaption>Timing-belt sizing &amp; static moment check</figcaption>
+          </figure>
+          <figure class="thumb" onclick="openLightbox('assets/images/hexareach_prototype_1.jpg', 'Built HexaReach carbon-fiber tube, machined aluminum, and 3D-printed prototype on the University of Calgary lab bench.')">
+            <img src="assets/images/hexareach_prototype_1.jpg" alt="Built HexaReach robotic arm prototype side view" loading="lazy" />
+            <figcaption>Built prototype (carbon fiber &amp; machined parts)</figcaption>
+          </figure>
+          <figure class="thumb" onclick="openLightbox('assets/images/hexareach_prototype_2.jpg', 'Overhead view of the assembled elbow joint, pulley brackets, and carbon-fiber arm links.')">
+            <img src="assets/images/hexareach_prototype_2.jpg" alt="Built HexaReach robotic arm overhead view" loading="lazy" />
+            <figcaption>Assembled elbow joint &amp; link packaging</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: NRC-DRAO -->
+      <article class="project-card" data-cats="cad fea">
+        <div class="project-top">
+          <div>
+            <h3>ARTTA-4 Radio Telescope Focus Box &amp; HVAC Enclosure DFM</h3>
+            <div class="project-meta">National Research Council Canada – DRAO · Penticton, BC · May 2022 – Dec 2022 · Mechanical Engineering Intern</div>
+          </div>
+          <span class="note-team">Federal Research Lab</span>
+        </div>
+        <div class="tags">
+          <span class="tag">SolidWorks 3D Assemblies</span>
+          <span class="tag">FEA Stress &amp; Motion</span>
+          <span class="tag">Sheet-Metal DFM</span>
+          <span class="tag">Composite Tooling</span>
+          <span class="tag teal">Pressure / Leak Validation</span>
+        </div>
+        <ul class="project-bullets">
+          <li><strong>3D Hardware Integration:</strong> Redesigned the ARTTA-4 radio telescope focus box in SolidWorks under a PhD Structural Engineer, converting 2D electrical layouts and prototype measurements into integrated 3D assemblies validated via FEA (stress &amp; motion) and pressure/bubble leak tests.</li>
+          <li><strong>Airflow vs. Cost DFM Solution:</strong> Resolved an enclosure airflow-vs.-manufacturability bottleneck by replacing complex formed geometry with a simplified flat-bent sheet-metal housing paired with bonded lightweight foam fillets—reducing recirculation zones and fabrication cost.</li>
+          <li><strong>Modular Composites &amp; Documentation:</strong> Transitioned composite fabrication from monolithic shells to modular vacuum-bagged panels, prepared material/fabrication budget reports, and kept CAD models synchronized with as-built hardware.</li>
+        </ul>
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheet-metal enclosure and bonded foam fillet DFM comparison">
+            <rect x="14" y="14" width="340" height="142" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="184" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Baseline: Sharp 90° Sheet-Metal Corners</text>
+            <rect x="74" y="48" width="220" height="82" fill="none" stroke="#1b365d" stroke-width="3"/>
+            <path d="M90 89 L278 89" stroke="#2f5496" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <circle cx="94" cy="64" r="10" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="3,2"/>
+            <circle cx="274" cy="114" r="10" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="3,2"/>
+            <text x="184" y="147" text-anchor="middle" font-size="10.5" fill="#b91c1c">Recirculation / dead zones or costly custom bending</text>
+
+            <path d="M366 85 L394 85" stroke="#0f766e" stroke-width="3"/>
+            <polygon points="392,79 402,85 392,91" fill="#0f766e"/>
+
+            <rect x="406" y="14" width="340" height="142" rx="10" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="576" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Redesigned: Flat-Bent Box + Foam Fillets</text>
+            <rect x="466" y="48" width="220" height="82" fill="none" stroke="#1b365d" stroke-width="3"/>
+            <polygon points="467,49 500,49 467,82" fill="#99f6e4" stroke="#0f766e" stroke-width="1"/>
+            <polygon points="685,129 652,129 685,96" fill="#99f6e4" stroke="#0f766e" stroke-width="1"/>
+            <path d="M482 106 Q530 70 670 72" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+            <text x="576" y="147" text-anchor="middle" font-size="10.5" fill="#0f766e">Simple flat sheet-metal bends + smoother airflow path</text>
+          </svg>
+          <div class="diagram-cap">Conceptual illustration of the NRC–DRAO enclosure DFM trade-off (flat-bent sheet metal paired with lightweight bonded foam fillets).</div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: GEO PSI -->
+      <article class="project-card" data-cats="test fea">
+        <div class="project-top">
+          <div>
+            <h3>Downhole Sensor Root-Cause Testing &amp; C# Verification Pipeline</h3>
+            <div class="project-meta">GEO Pressure Systems Inc. · Calgary, AB · Jun 2026 – Present · Calibration and Testing Lead</div>
+          </div>
+          <span class="note-team">Current Role (Brief Summary)</span>
+        </div>
+        <div class="tags">
+          <span class="tag teal">HALT &amp; Environmental Testing</span>
+          <span class="tag teal">C# &amp; Excel Macros</span>
+          <span class="tag">Root-Cause Analysis</span>
+          <span class="tag">SOP &amp; NCR Discipline</span>
+        </div>
+        <ul class="project-bullets">
+          <li><strong>Hardware Root-Cause Discipline:</strong> Conducted controlled side-by-side comparison tests on noisy R&amp;D downhole pressure gauges, identifying sensitivity linked to unridged small-diaphragm geometry—while managing environmental, vibration, shock/drop, thermal cycling, and HALT verification plus SOP/NCR documentation.</li>
+          <li><strong>Consistent Data &amp; Process Automation:</strong> As one part of our broader work-in sensor verification workflow, built C# slope-averaging linearity tools and Excel macro templates to make stabilization checks and test reporting more consistent across engineering and production teams.</li>
+        </ul>
+      </article>
+
+      <!-- PROJECT 4: BOMBARDIER -->
+      <article class="project-card" data-cats="cad test">
+        <div class="project-top">
+          <div>
+            <h3>Global 7500 FTP Drawing Traceability &amp; NCR Analytics</h3>
+            <div class="project-meta">Bombardier Aerospace · North York, ON · Jan 2023 – Apr 2023 · Methods Engineering &amp; FTP Analyst Intern</div>
+          </div>
+          <span class="note-team">Aerospace Co-op</span>
+        </div>
+        <div class="tags">
+          <span class="tag">2D Aerospace Drawings</span>
+          <span class="tag">NCR Resolution</span>
+          <span class="tag teal">VBA · SQL · Power BI</span>
+          <span class="tag">Cross-Functional QA</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Reviewed 2D aircraft drawings on the Global 7500 program to verify part counts, trace installation locations, and coordinate Non-Conformance Report (NCR) follow-ups across engineering, inspection, and technician teams.</li>
+          <li>Learned VBA, SQL, and Power BI from scratch in one day to deliver automated NCR tracking tools and dashboards that improved cross-department status visibility.</li>
+        </ul>
+      </article>
+
+      <!-- PROJECT 5: SOLAR PV -->
+      <article class="project-card" data-cats="fea">
+        <div class="project-top">
+          <div>
+            <h3>Residential Solar PV &amp; Battery Storage Feasibility Study</h3>
+            <div class="project-meta">University of Calgary Renewable Energy Systems · 2023 – 2024 · Project Lead</div>
+          </div>
+          <span class="note-team">A+ Full Marks</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Thermodynamics &amp; Energy Modelling</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">ROI Sizing</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Initiated and led a team evaluating rooftop solar PV and battery storage feasibility for south-facing Calgary townhouses using National Solar Atlas irradiance data and historical Enbridge utility records.</li>
+          <li>Executed ~85% of the core numerical energy yield and lifecycle ROI modelling.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section id="experience">
+    <div class="sec-head">
+      <div>
+        <h2>Experience &amp; Education</h2>
+        <p class="sec-desc">Focused engineering internships, R&amp;D verification experience, and accredited mechanical engineering degree.</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head">
+          <h3>Calibration and Testing Lead</h3>
+          <span class="tl-date">Jun 2026 – Present</span>
+        </div>
+        <div class="tl-org">GEO Pressure Systems Inc. · Calgary, AB</div>
+        <ul>
+          <li>Leads calibration, HALT, thermal cycling, vibration, shock/drop testing, R&amp;D troubleshooting, and technical SOP/NCR documentation for industrial sensor assemblies.</li>
+          <li>Built C# and Excel macro data-analysis tools as one part of standardized work-in sensor verification checks.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <h3>Methods Engineering &amp; FTP Analyst Intern</h3>
+          <span class="tl-date">Jan 2023 – Apr 2023</span>
+        </div>
+        <div class="tl-org">Bombardier Aerospace · North York, ON</div>
+        <ul>
+          <li>Traced 2D aircraft drawings, verified part counts, and coordinated NCR resolution on the Global 7500 program.</li>
+          <li>Built automated VBA, SQL, and Power BI NCR tracking dashboards after self-teaching all three tools in one day.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <h3>Mechanical Engineering Intern</h3>
+          <span class="tl-date">May 2022 – Dec 2022</span>
+        </div>
+        <div class="tl-org">National Research Council Canada – DRAO · Penticton, BC</div>
+        <ul>
+          <li>Redesigned the ARTTA-4 radio telescope focus box in SolidWorks, validated via FEA stress/motion and leak testing, and developed a flat-bent sheet-metal + foam-fillet enclosure DFM redesign.</li>
+          <li>Transitioned composite housing fabrication to modular vacuum-bagged panels and maintained as-built CAD synchronization.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <h3>Bachelor of Science (BSc) in Mechanical Engineering</h3>
+          <span class="tl-date">Sept 2018 – May 2024</span>
+        </div>
+        <div class="tl-org">University of Calgary · Calgary, AB</div>
+        <ul>
+          <li>Relevant coursework: Robotics, Mechatronics Design Laboratory (MATLAB/Simulink), CAD/CAM, Vibrations, Thermodynamics, Heat Transfer, Fluid Mechanics, HVAC Systems.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <div>
+        <h2>Technical Skills &amp; Core Physics</h2>
+        <p class="sec-desc">Strictly verified tools and engineering fundamentals—no inflated claims.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Programming &amp; System Modelling</h3>
+        <ul>
+          <li><strong>Python:</strong> Engineering calculations, numerical modelling, and data analysis.</li>
+          <li><strong>MATLAB / Simulink:</strong> System-level modelling and controls (university robotics &amp; mechatronics design lab projects).</li>
+          <li><strong>C# &amp; VBA:</strong> Automated test reporting, linearity checking, Phidgets motor control, Excel macros.</li>
+          <li><strong>SQL &amp; Power BI:</strong> Structured defect/NCR tracking and cross-team dashboards.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>CAD, Mechanical Design &amp; Analysis</h3>
+        <ul>
+          <li><strong>SolidWorks:</strong> 3D parts, complex assemblies, drawings, surfacing, static stress &amp; motion FEA.</li>
+          <li><strong>AutoCAD (2D):</strong> Technical drawings, layouts, and documentation support.</li>
+          <li><strong>DFM &amp; Sizing:</strong> Sheet-metal simplification, composite panel tooling, BOMs, working GD&amp;T, hand beam/shaft/torque calculations.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>PE-Verified Core Physics &amp; Codes</h3>
+        <ul>
+          <li>Thermodynamics, heat transfer, fluid mechanics, and thermal management fundamentals.</li>
+          <li>Machine design, mechanics of materials, stress/deflection, and material selection.</li>
+          <li>Engineering code and standard literacy (verified via passed NCEES FE &amp; PE Mechanical exams).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Verification, Quality &amp; Prototyping</h3>
+        <ul>
+          <li>DAQ, 4–20 mA, pressure, temperature, and vibration sensor evaluation.</li>
+          <li>HALT, thermal cycling, shock/drop, vibration, and pressure/bubble leak testing.</li>
+          <li>Root-cause investigation, NCR workflows, SOP authoring, machining &amp; 3D-printing coordination.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENSURE & ELIGIBILITY -->
+  <section id="credentials">
+    <div class="sec-head">
+      <div>
+        <h2>Licensure, Exams &amp; Work Eligibility</h2>
+        <p class="sec-desc">Ready to register in the role's jurisdiction and begin accumulating supervised P.Eng. / PE experience.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Professional Engineering Track</h3>
+        <ul>
+          <li><strong>Engineer-in-Training (EIT):</strong> Registered with APEGA (2024); eligible to transfer/register with PEO (ON), EGBC (BC), APEGNB (NB), Engineers NS (NS), and others.</li>
+          <li><strong>NCEES FE — Mechanical:</strong> Passed (Sept 2024).</li>
+          <li><strong>NCEES PE — Mechanical (Machine Design &amp; Materials):</strong> Passed (July 2025).</li>
+          <li><strong>NCEES Education Credential Evaluation:</strong> Completed (2025).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Location &amp; Authorization</h3>
+        <ul>
+          <li><strong>Current Base:</strong> Calgary, AB — open to relocation across Canada, remote/hybrid desk roles, and conditional US non-ITAR hubs.</li>
+          <li><strong>Canada:</strong> Canadian citizen (English-fluent); eligible for Canadian Controlled Goods Program (CGP) and government security clearances.</li>
+          <li><strong>United States (Conditional):</strong> Eligible for USMCA TN Engineer status (commercial non-ITAR roles with written TN letter &amp; direct US PE supervision).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:4px">Let's Connect</h2>
+        <p style="font-size:14px;color:var(--muted)">Available for entry-level Mechanical Engineer / EIT roles in precision hardware, design, analysis, and testing.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:princy.asrivastav@gmail.com">princy.asrivastav@gmail.com</a>
+        <button class="btn btn-outline" onclick="copyEmail()">Copy Email</button>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/princy-srivastav-407331198" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-outline" href="assets/docs/Princy_Srivastav_Engineering_Portfolio_v2_Dec2026.pdf" target="_blank" rel="noopener noreferrer">Portfolio PDF</a>
+      </div>
+    </div>
+    <p class="foot-note">Princy Srivastav, EIT · Calgary, AB (Open to Relocation) · Self-contained portfolio site with zero external trackers or CDNs.</p>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-inner">
+    <img id="lb-img" src="" alt="Expanded project visual" />
+    <div class="lb-bar">
+      <span id="lb-cap"></span>
+      <button class="btn btn-outline" style="padding:5px 12px;font-size:12px" onclick="closeLightbox()">Close &times;</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const THEME_KEY = "ps_portfolio_theme";
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    const btn = document.getElementById("theme-toggle");
+    if (btn) btn.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(cur);
+  }
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__tTimer);
+    window.__tTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+  function copyEmail() {
+    const email = "princy.asrivastav@gmail.com";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(() => showToast("Copied " + email)).catch(() => showToast(email));
+    } else {
+      showToast(email);
+    }
+  }
+  function filterProjects(cat) {
+    document.querySelectorAll("#proj-filters .fbtn").forEach(b => b.classList.toggle("active", b.dataset.pf === cat));
+    document.querySelectorAll("#projects-list .project-card").forEach(card => {
+      const cats = (card.dataset.cats || "").split(/\s+/);
+      card.style.display = (cat === "all" || cats.includes(cat)) ? "" : "none";
+    });
+  }
+  function openLightbox(src, cap) {
+    document.getElementById("lb-img").src = src;
+    document.getElementById("lb-cap").textContent = cap;
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+    document.getElementById("lb-img").src = "";
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark" || saved === "light") applyTheme(saved);
+  } catch (e) {}
+</script>
+</body>
+</html>
